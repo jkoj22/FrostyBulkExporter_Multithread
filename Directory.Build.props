@@ -1,0 +1,16 @@
+<Project>
+  <!--
+    The projects target .NET Framework 4.8. If the .NET Framework 4.8 targeting pack is not
+    installed (only the runtime is), let NuGet provide the reference assemblies so the solution
+    can still be compiled with the .NET SDK / MSBuild.
+
+    This has no effect on machines that do have the targeting pack installed - the package just
+    resolves the same reference assemblies.
+  -->
+  <ItemGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="All" />
+    <!-- The projects use dynamic (DLR); make sure Microsoft.CSharp is referenced when the
+         targeting pack comes from the NuGet package. -->
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+</Project>

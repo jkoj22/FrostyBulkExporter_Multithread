@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>AudioParity</AssemblyName>
+    <RootNamespace>AudioParity</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Plugins\BulkExporterPlugin\BulkExporterPlugin.csproj" />
+    <ProjectReference Include="..\..\Plugins\SoundEditorPlugin\SoundEditorPlugin.csproj" />
+    <ProjectReference Include="..\..\FrostySdk\FrostySdk.csproj" />
+  </ItemGroup>
+
+  <!-- the native decoder must be next to the executable so Ealayer3Pool can clone it -->
+  <ItemGroup>
+    <Content Include="..\..\FrostyEditor\ThirdParty\ealayer3.dll">
+      <Link>ealayer3.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>
